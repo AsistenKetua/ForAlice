@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Untuk Kamu yang Berarti</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      background: #ffe4ec;
+      color: #b3004d;
+      overflow: hidden;
+    }
+    h1 { margin-top: 120px; font-size: 28px; }
+    p { font-size: 18px; padding: 0 20px; }
+    button {
+      background: #ff5fa2;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-size: 18px;
+      color: #fff;
+      cursor: pointer;
+      margin-top: 25px;
+      transition: 0.3s;
+    }
+    button:hover { background: #d94d8c; }
+    
+    .hearts span {
+      position: absolute;
+      color: #ff7fbf;
+      animation: float 6s infinite;
+      font-size: 20px;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://www.dropbox.com/scl/fi/7uzxv28kt4wv5tqsv3lt9/bgm.mp3?raw=1" type="audio/mpeg">
+</audio>
+
+<h1>Hei… aku masih di sini</h1>
+<p>Aku tahu aku buat kamu kecewa. Aku tahu kamu capek percaya.  
+Tapi aku enggak mau menyerah untuk kita.</p>
+
+<button onclick="showMessage()">Boleh aku bicara sebentar?</button>
+
+<div id="finalMessage" style="display:none;">
+  <h1>Kasih aku kesempatan lagi ya 🥺</h1>
+  <p>Aku bakal buktiin kalau aku layak dipercaya.  
+  Aku bakal jaga kamu dengan bener… kali ini sungguh.</p>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+function showMessage() {
+  document.querySelector("button").style.display = "none";
+  document.getElementById("finalMessage").style.display = "block";
+}
+
+// hearts
+for(let i=0; i<30; i++){
+  let heart = document.createElement("span");
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random()*100+"%";
+  heart.style.animationDelay = Math.random()*6+"s";
+  document.getElementById("hearts").appendChild(heart);
+}
+</script>
+
+</body>
+</html>
